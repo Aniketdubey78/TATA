@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import {react} from "react";
+import { useNavigate } from "react-router-dom";
 
 const SERVICES = [
   { id: 1, name: "Oil Change", duration: "1 hr", price: "₹800", icon: "🛢", desc: "Full synthetic & semi-synthetic oil" },
@@ -15,6 +15,7 @@ const SERVICES = [
 
 
 function ServicesPage() {
+  const navigate = useNavigate();
   return (
     <div className="bg-zinc-950 min-h-screen pb-24 md:pb-0">
       <div className="max-w-5xl mx-auto px-6 py-12">
@@ -33,7 +34,7 @@ function ServicesPage() {
                     <div className="text-amber-400 font-black text-lg">{s.price}</div>
                     <div className="text-zinc-600 text-xs">{s.duration}</div>
                   </div>
-                  <motion.button whileHover={{ scale: 1.07 }} onClick={() => setPage("Book Now")}
+                  <motion.button whileHover={{ scale: 1.07 }} onClick={() => navigate("/book-now")}
                     className="bg-amber-500 text-zinc-950 font-bold px-4 py-2 rounded-lg text-sm cursor-pointer hover:bg-amber-400 transition-colors">
                     Book
                   </motion.button>

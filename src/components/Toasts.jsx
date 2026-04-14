@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import {react} from "react";
 
 function Toast({ toasts, remove }) {
   return (
